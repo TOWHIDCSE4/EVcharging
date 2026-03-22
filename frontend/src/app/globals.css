@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background-color: #0a0a0a;
+    color: #e5e5e5;
+    font-family: var(--font-display), 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+  input, select {
+    outline: none;
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-1 border border-border rounded-lg;
+  }
+
+  .label {
+    @apply text-xs font-mono tracking-widest uppercase text-muted;
+  }
+
+  .stat-value {
+    @apply text-2xl font-display font-semibold text-white tabular-nums;
+  }
+
+  .btn-primary {
+    @apply bg-accent-green text-black text-sm font-mono font-semibold px-4 py-2 rounded
+           hover:bg-opacity-90 active:scale-95 transition-all duration-150 disabled:opacity-40
+           disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply border border-border text-sm font-mono px-4 py-2 rounded text-muted
+           hover:border-accent-green hover:text-accent-green transition-all duration-150;
+  }
+
+  .input {
+    @apply w-full bg-surface-2 border border-border rounded px-3 py-2 text-sm font-mono
+           text-white placeholder:text-muted focus:border-accent-green transition-colors;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 text-xs font-mono px-2 py-0.5 rounded
+           bg-surface-3 text-muted border border-border;
+  }
+}
+
+/* Recharts overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #2a2a2a !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #1a1a1a !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 6px !important;
+}

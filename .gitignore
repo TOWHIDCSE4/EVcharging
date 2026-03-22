@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+*.db
+*.db-journal
+coverage/
+.DS_Store
+
+# Environment variables (exclude .env.test for testing)
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.*.local
+!.env.example

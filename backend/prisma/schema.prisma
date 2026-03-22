@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Station {
+  id          String    @id
+  capacityKw  Float
+  lat         Float
+  lon         Float
+  createdAt   DateTime  @default(now())
+  sessions    Session[]
+
+  @@index([createdAt])
+}
+
+model Session {
+  id              String          @id
+  stationId       String
+  vehicleId       String
+  startedAt       DateTime
+  stoppedAt       DateTime?
+  totalEnergyKwh  Float?
+  durationMin     Float?
+  avgPowerKw      Float?
+  peakPowerKw     Float?
+  station         Station         @relation(fields: [stationId], references: [id])
+  events          TelemetryEvent[]
+
+  @@index([stationId, stoppedAt])
+  @@index([stationId, startedAt])
+  @@index([stoppedAt])
+  @@index([vehicleId])
+  @@index([totalEnergyKwh])
+}
+
+model TelemetryEvent {
+  id          Int      @id @default(autoincrement())
+  sessionId   String
+  timestamp   DateTime
+  batteryPct  Float
+  powerKw     Float
+  session     Session  @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId, timestamp])
+}
